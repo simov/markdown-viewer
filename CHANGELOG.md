@@ -2,7 +2,7 @@
 # Change Log
 
 ## v5.4
-- update mermaid from v10.8.0 to v12.3.0 (use `mermaid.run` instead of deprecated `mermaid.init`)
+- update mermaid from v10.8.0 to v12.4.0 (use `mermaid.run` instead of deprecated `mermaid.init`)
 - add GitHub alerts support (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) with a settings toggle
 - fix `<br>` line breaks hidden in mermaid diagrams by github themes
 
