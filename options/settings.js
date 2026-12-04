@@ -48,7 +48,7 @@ var Settings = () => {
     m('.row',
       m('.col-xxl-6.col-xl-6.col-lg-6.col-md-6.col-sm-12',
         m('span.m-label',
-          'Extension Icon'
+          t('settings_icon')
         )
       ),
       m('.col-xxl-6.col-xl-6.col-lg-6.col-md-6.col-sm-12',
@@ -64,7 +64,7 @@ var Settings = () => {
     m('.row',
       m('.col-xxl-6.col-xl-6.col-lg-6.col-md-6.col-sm-12',
         m('span.m-label',
-          'Popup & Options Page'
+          t('settings_theme')
         )
       ),
       m('.col-xxl-6.col-xl-6.col-lg-6.col-md-6.col-sm-12',

@@ -1,8 +1,10 @@
 {
   "manifest_version": 3,
-  "name"            : "Markdown Viewer",
-  "version"         : "5.3",
-  "description"     : "Dark Mode • Themes • Autoreload • Mermaid Diagrams • MathJax • ToC • Syntax Highlighting",
+  "name"            : "__MSG_ext_name__",
+  "version"         : "6.0",
+  "description"     : "__MSG_ext_desc__",
+
+  "default_locale"  : "en",
 
   "homepage_url": "https://github.com/simov/markdown-viewer",
 
@@ -22,31 +24,15 @@
       "48" : "/icons/default/48x48.png",
       "128" : "/icons/default/128x128.png"
     },
-    "default_title": "Markdown Viewer",
+    "default_title": "__MSG_ext_name__",
     "default_popup": "/popup/index.html"
   },
 
   "background" : {
     "scripts": [
-      "/vendor/markdown-it.min.js",
-      "/vendor/marked.min.js",
-      "/vendor/remark.min.js",
-
-      "/background/compilers/markdown-it.js",
-      "/background/compilers/marked.js",
-      "/background/compilers/remark.js",
-
-      "/background/storage.js",
-      "/background/webrequest.js",
-      "/background/detect.js",
-      "/background/inject.js",
-      "/background/messages.js",
-      "/background/mathjax.js",
-      "/background/xhr.js",
-      "/background/icon.js",
-
       "/background/index.js"
-    ]
+    ],
+    "type": "module"
   },
 
   "options_ui": {
@@ -82,14 +68,13 @@
   ],
 
   "optional_permissions": [
-    "webRequest",
     "*://*/"
   ],
 
   "browser_specific_settings": {
     "gecko": {
       "id": "markdown-viewer@outofindex.com",
-      "strict_min_version": "110.0"
+      "strict_min_version": "121.0"
     }
   }
 }

@@ -108,17 +108,15 @@ body.dark .m-button {
 .m-switch {
   cursor: pointer;
   margin: 7px 0;
+  /* The v14 switch is a <button> and the label is its sibling — lay them out in a row. */
+  display: inline-flex;
+  align-items: center;
 }
 .m-switch:first-child {
   margin-top: 12px;
 }
 .m-switch:last-child {
   margin-bottom: 10px;
-}
-.m-switch .mdc-switch__background {
-  display: inline-block;
-  bottom: 5px;
-  left: 15px;
 }
 .m-switch .mdc-switch-label {
   font-size: 1rem;
@@ -127,10 +125,12 @@ body.dark .m-button {
   overflow: hidden;
   text-overflow: ellipsis;
   display: inline-block;
-  padding: 0 0 0 30px;
+  /* The old switch knob was absolutely positioned, so the text had to leave it 30px;
+     the v14 switch button is in flow (36px wide), so the offset is the button width plus a little. */
+  padding: 0 0 0 8px;
 }
 
-#popup .m-switch .mdc-switch-label { width: 276px; }
+#popup .m-switch .mdc-switch-label { width: 232px; }
 
 /*---------------------------------------------------------------------------*/
 /*tabs*/
@@ -141,10 +141,17 @@ body.dark .m-button {
   margin: 20px 0 0 0;
   display: flex;
 }
-.m-tabs a {
+/* The v14 tab is wrapped in three scroller layers: .mdc-tab-scroller →
+   .mdc-tab-scroller__scroll-area → .mdc-tab-scroller__scroll-content.
+   Those are the scrolling containers, so the width limit has to land on .mdc-tab. */
+.m-tabs .mdc-tab-scroller,
+.m-tabs .mdc-tab-scroller__scroll-area,
+.m-tabs .mdc-tab-scroller__scroll-content {
+  width: 100%;
+}
+.m-tabs .mdc-tab {
   line-height: 36px;
   border-bottom: 1px solid #e0e0e0;
-  display: inline-block;
   width: 33.33%;
   max-width: 33.33%;
   min-width: 33.33%;
@@ -152,9 +159,11 @@ body.dark .m-button {
   max-height: 36px;
   min-height: 36px;
   padding: 0;
-  align-content: stretch;
 }
-.m-tabs .mdc-tab-bar__indicator { background: #607d8b; }
+/* The v14 underline indicator sits inside each tab, no longer as a direct child of the tab bar.
+   It is a **zero-height** element with `border-top: 2px solid` — painting `background` shows nothing,
+   the colour lives on `border-color`. */
+.m-tabs .mdc-tab-indicator__content { border-color: #607d8b; }
 
 .m-panels {}
 .m-panel { display: none; }

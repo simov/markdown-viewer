@@ -1,0 +1,226 @@
+{
+  "ext_name": {
+    "message": "Markdown Viewer"
+  },
+  "ext_desc": {
+    "message": "Dark Mode • Themes • Autoreload • Mermaid Diagrams • MathJax • ToC • Syntax Highlighting"
+  },
+
+  "nav_origins": {
+    "message": "Origins"
+  },
+  "nav_settings": {
+    "message": "Settings"
+  },
+  "nav_help": {
+    "message": "Help"
+  },
+
+  "popup_markdown": {
+    "message": "Markdown"
+  },
+  "popup_html": {
+    "message": "Html"
+  },
+  "popup_defaults": {
+    "message": "Defaults"
+  },
+  "popup_advanced": {
+    "message": "Advanced Options"
+  },
+
+  "tab_theme": {
+    "message": "theme"
+  },
+  "tab_compiler": {
+    "message": "compiler"
+  },
+  "tab_content": {
+    "message": "content"
+  },
+
+  "section_theme": {
+    "message": "Theme"
+  },
+  "section_compiler": {
+    "message": "Compiler"
+  },
+  "section_content": {
+    "message": "Content"
+  },
+  "label_content_theme": {
+    "message": "Content Theme"
+  },
+  "label_content_width": {
+    "message": "Content Width"
+  },
+
+  "content_autoreload": {
+    "message": "Auto reload on file change"
+  },
+  "content_emoji": {
+    "message": "Convert emoji :shortnames: into EmojiOne images"
+  },
+  "content_toc": {
+    "message": "Generate Table of Contents"
+  },
+  "content_mathjax": {
+    "message": "Render MathJax formulas"
+  },
+  "content_mermaid": {
+    "message": "Mermaid diagrams"
+  },
+  "content_syntax": {
+    "message": "Syntax highlighting for fenced code blocks"
+  },
+
+  "compiler_mdit_breaks": {
+    "message": "Convert \\n in paragraphs into <br>"
+  },
+  "compiler_mdit_html": {
+    "message": "Enable HTML tags in source"
+  },
+  "compiler_mdit_linkify": {
+    "message": "Autoconvert URL-like text to links"
+  },
+  "compiler_mdit_typographer": {
+    "message": "Enable some language-neutral replacement + quotes beautification"
+  },
+  "compiler_mdit_xhtml_out": {
+    "message": "Use / to close single tags (<br />)"
+  },
+  "compiler_mdit_abbr": {
+    "message": "Abbreviation <abbr>\n*[word]: Text"
+  },
+  "compiler_mdit_attrs": {
+    "message": "Custom attributes\n# header {#id}"
+  },
+  "compiler_mdit_cjk": {
+    "message": "Suppress linebreaks between east asian characters"
+  },
+  "compiler_mdit_deflist": {
+    "message": "Definition list <dl>\ntitle\n: definition"
+  },
+  "compiler_mdit_footnote": {
+    "message": "Footnotes\nword[^1]\n[^1]: text"
+  },
+  "compiler_mdit_ins": {
+    "message": "Inserted text <ins>\n++text++"
+  },
+  "compiler_mdit_mark": {
+    "message": "Marked text <mark>\n==text=="
+  },
+  "compiler_mdit_sub": {
+    "message": "Subscript <sub>\n~text~"
+  },
+  "compiler_mdit_sup": {
+    "message": "Superscript <sup>\n^text^"
+  },
+  "compiler_mdit_tasklists": {
+    "message": "Task lists\n- [x]\n- [ ]"
+  },
+  "compiler_mdit_alerts": {
+    "message": "GitHub Alerts\n> [!NOTE]\n> text"
+  },
+
+  "compiler_marked_breaks": {
+    "message": "Enable GFM line breaks\n(requires the gfm option to be true)"
+  },
+  "compiler_marked_gfm": {
+    "message": "Enable GFM\n(GitHub Flavored Markdown)"
+  },
+  "compiler_marked_pedantic": {
+    "message": "Don't fix any of the original markdown\nbugs or poor behavior"
+  },
+  "compiler_marked_footnote": {
+    "message": "Footnotes\nword[^1]\n[^1]: text"
+  },
+  "compiler_marked_linkify": {
+    "message": "Autoconvert URL-like text to links"
+  },
+  "compiler_marked_smartypants": {
+    "message": "Use \"smart\" typographic punctuation\nfor things like quotes and dashes"
+  },
+  "compiler_marked_alerts": {
+    "message": "GitHub Alerts\n> [!NOTE]\n> text"
+  },
+
+  "compiler_remark_breaks": {
+    "message": "Exposes newline characters inside paragraphs as breaks"
+  },
+  "compiler_remark_gfm": {
+    "message": "Toggle GFM (GitHub Flavored Markdown)"
+  },
+  "compiler_remark_sanitize": {
+    "message": "Disable HTML tag rendering"
+  },
+  "compiler_remark_alerts": {
+    "message": "GitHub Alerts\n> [!NOTE]\n> text"
+  },
+
+  "origins_file_access": {
+    "message": "File Access"
+  },
+  "origins_allow_access": {
+    "message": "Allow Access"
+  },
+  "origins_site_access": {
+    "message": "Site Access"
+  },
+  "origins_allow_all": {
+    "message": "Allow All"
+  },
+  "origins_placeholder": {
+    "message": "Copy/paste URL address here"
+  },
+  "origins_add": {
+    "message": "Add"
+  },
+  "origins_remove": {
+    "message": "Remove"
+  },
+  "origins_refresh": {
+    "message": "Refresh"
+  },
+  "origins_toggle_header": {
+    "message": "Toggle Header Detection"
+  },
+  "origins_content_type": {
+    "message": "Content Type Detection: "
+  },
+  "origins_toggle_path": {
+    "message": "Toggle Path Detection"
+  },
+  "origins_path_regexp": {
+    "message": "Path Matching RegExp: "
+  },
+  "origins_remove_failed": {
+    "message": "Failed to remove the origin: no response from the background page"
+  },
+
+  "settings_icon": {
+    "message": "Extension Icon"
+  },
+  "settings_theme": {
+    "message": "Popup & Options Page"
+  },
+
+  "custom_theme": {
+    "message": "Custom Theme"
+  },
+  "custom_add": {
+    "message": "Add"
+  },
+  "custom_update": {
+    "message": "Update"
+  },
+  "custom_remove": {
+    "message": "Remove"
+  },
+  "custom_color_scheme": {
+    "message": "Color Scheme"
+  },
+  "custom_save_failed": {
+    "message": "Failed to save the custom theme: no response from the background page"
+  }
+}
