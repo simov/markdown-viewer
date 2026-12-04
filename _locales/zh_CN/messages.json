@@ -1,0 +1,226 @@
+{
+  "ext_name": {
+    "message": "Markdown Viewer"
+  },
+  "ext_desc": {
+    "message": "深色模式 • 主题 • 自动重载 • Mermaid 图表 • MathJax 公式 • 目录 • 语法高亮"
+  },
+
+  "nav_origins": {
+    "message": "源点"
+  },
+  "nav_settings": {
+    "message": "设置"
+  },
+  "nav_help": {
+    "message": "帮助"
+  },
+
+  "popup_markdown": {
+    "message": "Markdown"
+  },
+  "popup_html": {
+    "message": "Html"
+  },
+  "popup_defaults": {
+    "message": "恢复默认"
+  },
+  "popup_advanced": {
+    "message": "高级选项"
+  },
+
+  "tab_theme": {
+    "message": "主题"
+  },
+  "tab_compiler": {
+    "message": "编译器"
+  },
+  "tab_content": {
+    "message": "内容"
+  },
+
+  "section_theme": {
+    "message": "主题"
+  },
+  "section_compiler": {
+    "message": "编译器"
+  },
+  "section_content": {
+    "message": "内容"
+  },
+  "label_content_theme": {
+    "message": "内容主题"
+  },
+  "label_content_width": {
+    "message": "内容宽度"
+  },
+
+  "content_autoreload": {
+    "message": "文件变更时自动重载"
+  },
+  "content_emoji": {
+    "message": "把 :短名: 形式的 emoji 转成 EmojiOne 图片"
+  },
+  "content_toc": {
+    "message": "生成目录"
+  },
+  "content_mathjax": {
+    "message": "渲染 MathJax 公式"
+  },
+  "content_mermaid": {
+    "message": "渲染 Mermaid 图表"
+  },
+  "content_syntax": {
+    "message": "为围栏代码块做语法高亮"
+  },
+
+  "compiler_mdit_breaks": {
+    "message": "把段落里的 \\n 转成 <br>"
+  },
+  "compiler_mdit_html": {
+    "message": "允许原文里的 HTML 标签"
+  },
+  "compiler_mdit_linkify": {
+    "message": "把像 URL 的文本自动转成链接"
+  },
+  "compiler_mdit_typographer": {
+    "message": "启用一些与语言无关的替换 + 引号美化"
+  },
+  "compiler_mdit_xhtml_out": {
+    "message": "用 / 闭合单标签（<br />）"
+  },
+  "compiler_mdit_abbr": {
+    "message": "缩写 <abbr>\n*[单词]: 释义"
+  },
+  "compiler_mdit_attrs": {
+    "message": "自定义属性\n# 标题 {#id}"
+  },
+  "compiler_mdit_cjk": {
+    "message": "不在东亚字符之间断行"
+  },
+  "compiler_mdit_deflist": {
+    "message": "定义列表 <dl>\n词条\n: 定义"
+  },
+  "compiler_mdit_footnote": {
+    "message": "脚注\n文字[^1]\n[^1]: 注释"
+  },
+  "compiler_mdit_ins": {
+    "message": "插入文本 <ins>\n++文本++"
+  },
+  "compiler_mdit_mark": {
+    "message": "标记文本 <mark>\n==文本=="
+  },
+  "compiler_mdit_sub": {
+    "message": "下标 <sub>\n~文本~"
+  },
+  "compiler_mdit_sup": {
+    "message": "上标 <sup>\n^文本^"
+  },
+  "compiler_mdit_tasklists": {
+    "message": "任务列表\n- [x]\n- [ ]"
+  },
+  "compiler_mdit_alerts": {
+    "message": "GitHub 提示块\n> [!NOTE]\n> 文字"
+  },
+
+  "compiler_marked_breaks": {
+    "message": "启用 GFM 换行\n（需要 gfm 选项为开）"
+  },
+  "compiler_marked_gfm": {
+    "message": "启用 GFM\n（GitHub Flavored Markdown）"
+  },
+  "compiler_marked_pedantic": {
+    "message": "不修正原版 markdown 的任何缺陷\n或糟糕行为"
+  },
+  "compiler_marked_footnote": {
+    "message": "脚注\n文字[^1]\n[^1]: 注释"
+  },
+  "compiler_marked_linkify": {
+    "message": "把像 URL 的文本自动转成链接"
+  },
+  "compiler_marked_smartypants": {
+    "message": "引号、破折号之类用“智能”排版标点"
+  },
+  "compiler_marked_alerts": {
+    "message": "GitHub 提示块\n> [!NOTE]\n> 文字"
+  },
+
+  "compiler_remark_breaks": {
+    "message": "把段落内的换行符当作换行输出"
+  },
+  "compiler_remark_gfm": {
+    "message": "开关 GFM（GitHub Flavored Markdown）"
+  },
+  "compiler_remark_sanitize": {
+    "message": "禁止渲染 HTML 标签"
+  },
+  "compiler_remark_alerts": {
+    "message": "GitHub 提示块\n> [!NOTE]\n> 文字"
+  },
+
+  "origins_file_access": {
+    "message": "本地文件访问"
+  },
+  "origins_allow_access": {
+    "message": "授权访问"
+  },
+  "origins_site_access": {
+    "message": "站点访问"
+  },
+  "origins_allow_all": {
+    "message": "全部允许"
+  },
+  "origins_placeholder": {
+    "message": "把网址粘贴到这里"
+  },
+  "origins_add": {
+    "message": "添加"
+  },
+  "origins_remove": {
+    "message": "移除"
+  },
+  "origins_refresh": {
+    "message": "刷新权限"
+  },
+  "origins_toggle_header": {
+    "message": "开关 Content-Type 判定"
+  },
+  "origins_content_type": {
+    "message": "Content-Type 判定："
+  },
+  "origins_toggle_path": {
+    "message": "开关路径判定"
+  },
+  "origins_path_regexp": {
+    "message": "路径匹配正则："
+  },
+  "origins_remove_failed": {
+    "message": "移除源点失败：后台没有回话"
+  },
+
+  "settings_icon": {
+    "message": "扩展图标"
+  },
+  "settings_theme": {
+    "message": "弹窗与设置页"
+  },
+
+  "custom_theme": {
+    "message": "自定义主题"
+  },
+  "custom_add": {
+    "message": "添加"
+  },
+  "custom_update": {
+    "message": "更新"
+  },
+  "custom_remove": {
+    "message": "移除"
+  },
+  "custom_color_scheme": {
+    "message": "配色方案"
+  },
+  "custom_save_failed": {
+    "message": "自定义主题保存失败：后台没有回话"
+  }
+}

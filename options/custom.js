@@ -33,8 +33,15 @@ var Custom = () => {
               color: state.color,
             },
           }, (res) => {
-            if (res?.error) {
-              state.error = res.error
+            // res may be undefined — the message channel closed before a reply (the background
+            // did not answer). That must **not** count as a successful save: the theme was not
+            // stored, yet the UI would show "saved" (upstream #300).
+            var error = res && res.error ? res.error : ''
+            if (!res) {
+              error = t('custom_save_failed')
+            }
+            if (error) {
+              state.error = error
             }
             else {
               state.theme = minified
@@ -88,7 +95,7 @@ var Custom = () => {
       m('.row',
         m('.col-xxl-6.col-xl-6.col-lg-6.col-md-6.col-sm-12',
           m('span.m-label',
-            'Custom Theme'
+            t('custom_theme')
           )
         ),
         m('.col-xxl-6.col-xl-6.col-lg-6.col-md-6.col-sm-12',
@@ -102,14 +109,14 @@ var Custom = () => {
             oncreate: oncreate.ripple,
             onclick: events.file
             },
-            !state.theme ? 'Add' : 'Update'
+            t(!state.theme ? 'custom_add' : 'custom_update')
           ),
           state.theme &&
           m('button.mdc-button mdc-button--raised m-button', {
             oncreate: oncreate.ripple,
             onclick: events.remove
             },
-            'Remove'
+            t('custom_remove')
           ),
         ),
       ),
@@ -117,7 +124,7 @@ var Custom = () => {
       m('.row',
         m('.col-xxl-6.col-xl-6.col-lg-6.col-md-6.col-sm-12',
           m('span.m-label',
-            'Color Scheme'
+            t('custom_color_scheme')
           )
         ),
         m('.col-xxl-6.col-xl-6.col-lg-6.col-md-6.col-sm-12',

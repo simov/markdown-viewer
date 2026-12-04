@@ -17,9 +17,13 @@
       <div class="container">
         <a href="https://github.com/simov/markdown-viewer" class="navbar-brand">Markdown Viewer</a>
         <ul class="nav nav-underline">
-          <li class="nav-item"><a href="#" class="nav-link active">Origins</a></li>
-          <li class="nav-item"><a href="#" class="nav-link">Settings</a></li>
-          <li class="nav-item"><a href="#" class="nav-link">Help</a></li>
+          <!-- The labels are filled in by options/index.js via `t()`: `__MSG_` is only
+               substituted in the manifest and in CSS, the browser never processes it in HTML.
+               `data-nav` is the **stable identifier** — branching on innerText would break the
+               moment the text is translated. -->
+          <li class="nav-item"><a href="#" class="nav-link active" data-nav="origins">Origins</a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-nav="settings">Settings</a></li>
+          <li class="nav-item"><a href="#" class="nav-link" data-nav="help">Help</a></li>
         </ul>
       </div>
     </nav>
@@ -37,6 +41,7 @@
     </nav>
   </footer>
 </body>
+<script src="/popup/i18n.js" type="text/javascript" charset="utf-8"></script>
 <script src="/options/origins.js" type="text/javascript" charset="utf-8"></script>
 <script src="/options/settings.js" type="text/javascript" charset="utf-8"></script>
 <script src="/options/custom.js" type="text/javascript" charset="utf-8"></script>

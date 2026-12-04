@@ -154,16 +154,16 @@ footer, #footer-push {
   cursor: pointer;
   /*display: table;*/
   margin: 14px 0;
-}
-.m-switch .mdc-switch__background {
-  display: inline-block;
-  bottom: 0px;
-  left: 15px;
+  /* The v14 switch is a <button> and the label is its sibling — lay them out in a row. */
+  display: inline-flex;
+  align-items: center;
 }
 .m-switch .mdc-switch-label {
   font-size: 1rem;
   line-height: 1.5rem;
-  padding: 0 0 0 30px;
+  /* The old switch knob was absolutely positioned, so the text had to leave it 30px;
+     the v14 switch button is in flow (36px wide), so the offset is the button width plus a little. */
+  padding: 0 0 0 8px;
 }
 
 /*textfield*/
@@ -284,6 +284,12 @@ h4 {
   margin-right: 10px;
 }
 .m-custom .m-error {
+  color: #dc3545;
+  margin-bottom: 10px;
+}
+/*the origins page reports failures the same way (e.g. the host permission
+  could not be revoked)*/
+.m-origins .m-error {
   color: #dc3545;
   margin-bottom: 10px;
 }

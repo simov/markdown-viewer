@@ -2,9 +2,11 @@ npm-debug.log
 coverage/
 node_modules/
 package-lock.json
+bun.lock
 
-/themes/
-/vendor/
+# 旧 npm 流水线的产物目录（Task 11 已删掉那条流水线）：
+# 根上的 `themes/`、`vendor/`、`manifest.json`、`background/index-compilers.js`
+# 再也不会被生成了——新的流水线只写 `/dist/<browser>/` 与 `/.cache/`。
 /*.zip
-/manifest.json
-/background/index-compilers.js
+/dist/
+/.cache/

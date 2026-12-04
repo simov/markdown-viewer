@@ -1,0 +1,26 @@
+// MDC theme variables + component styles.
+//
+// The variables must come **before** the @imports: MDC's component styles read them at
+// compile time, and declared afterwards they cannot override the defaults that ship with
+// the component packages.
+//
+// @import is MDC's own style (the v14 packages still expose @import-style compatibility
+// entry points) and dart-sass 1.80+ emits a deprecation warning for it — that is
+// **expected noise**, not an error. A compile failure must be loud, but do not rewrite
+// MDC's scss just to silence a warning.
+$mdc-theme-primary: #607d8b;
+$mdc-theme-secondary: #607d8b;
+$mdc-theme-background: #fff;
+
+@import "@material/button/mdc-button";
+@import "@material/ripple/mdc-ripple";
+// The v14 switch no longer has an mdc-switch.scss entry point; its styles live in styles.scss.
+@import "@material/switch/styles";
+// v14 split the tab bar into four packages: bar / scroller / tab / indicator.
+// Miss one and a piece of the styling is missing — no scroll area without scroller, no
+// underline without indicator.
+@import "@material/tab-bar/mdc-tab-bar";
+@import "@material/tab-scroller/mdc-tab-scroller";
+@import "@material/tab/mdc-tab";
+@import "@material/tab-indicator/mdc-tab-indicator";
+@import "@material/textfield/mdc-text-field";

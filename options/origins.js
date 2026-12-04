@@ -8,6 +8,7 @@ var Origins = () => {
     host: '',
     timeout: null,
     file: true,
+    error: '',
     // chrome
     permissions: {},
   }
@@ -59,19 +60,30 @@ var Origins = () => {
           }
           state.host = ''
           state.permissions[origin] = true
+          state.error = ''
           m.redraw()
         }
       })
     },
 
     remove: (origin) => () => {
-      chrome.permissions.remove({origins: [`${origin}/*`]}, (removed) => {
-        if (removed) {
-          chrome.runtime.sendMessage({message: 'origin.remove', origin})
-          delete state.origins[origin]
-          delete state.permissions[origin]
-          m.redraw()
+      // **Update storage → then revoke the permission → then redraw** (upstream #287).
+      // The old implementation revoked first: when it could not (or the permission was never
+      // granted) the callback got false and the whole if block was skipped — the origin stayed
+      // in the list and the button looked completely dead.
+      // The background now does it in the "storage → permission" order and answers with the
+      // result; here the list is redrawn and feedback shown either way.
+      chrome.runtime.sendMessage({message: 'origin.remove', origin}, (res) => {
+        var error = res && res.error ? res.error : ''
+        if (!res) {
+          // No reply = we do not know whether it was removed. That must not count as success —
+          // the origin would vanish from the list while it may still be in storage.
+          error = t('origins_remove_failed')
         }
+        delete state.origins[origin]
+        delete state.permissions[origin]
+        state.error = error
+        m.redraw()
       })
     },
 
@@ -143,10 +155,18 @@ var Origins = () => {
   var render = () =>
     m('.m-origins',
 
+      // error feedback (e.g. the host permission could not be revoked)
+      state.error &&
+      m('.row',
+        m('.col-12',
+          m('span.m-label.m-error', state.error)
+        )
+      ),
+
       // file access
       m('.row',
         m('.col-xxl-10.col-xl-10.col-lg-9.col-md-8.col-sm-12',
-          m('h3', 'File Access'),
+          m('h3', t('origins_file_access')),
         ),
         m('.col-xxl-2.col-xl-2.col-lg-3.col-md-4.col-sm-12',
           // file access is disabled
@@ -155,7 +175,7 @@ var Origins = () => {
             oncreate: oncreate.ripple,
             onclick: events.file
             },
-            'Allow Access'
+            t('origins_allow_access')
           )
         ),
       ),
@@ -166,7 +186,7 @@ var Origins = () => {
       // site access
       m('.row',
         m('.col-xxl-10.col-xl-10.col-lg-10.col-md-9.col-sm-8',
-          m('h3', 'Site Access'),
+          m('h3', t('origins_site_access')),
         ),
         (!Object.keys(state.origins).includes('*://*') || null) &&
         m('.col-xxl-2.col-xl-2.col-lg-2.col-md-3.col-sm-4',
@@ -174,7 +194,7 @@ var Origins = () => {
             oncreate: oncreate.ripple,
             onclick: events.add(true)
             },
-            'Allow All'
+            t('origins_allow_all')
           ),
         ),
       ),
@@ -190,7 +210,7 @@ var Origins = () => {
                 type: 'text',
                 value: state.host,
                 onchange: events.host,
-                placeholder: 'Copy/paste URL address here'
+                placeholder: t('origins_placeholder')
               }),
               m('.mdc-line-ripple')
             ),
@@ -200,7 +220,7 @@ var Origins = () => {
               oncreate: oncreate.ripple,
               onclick: events.add()
               },
-              'Add'
+              t('origins_add')
             ),
           )
         )
@@ -225,7 +245,7 @@ var Origins = () => {
             oncreate: oncreate.ripple,
             onclick: events.remove(origin)
             },
-            'Remove'
+            t('origins_remove')
           ),
           // refresh
           (!state.permissions[origin] || null) &&
@@ -233,7 +253,7 @@ var Origins = () => {
             oncreate: oncreate.ripple,
             onclick: events.refresh(origin)
             },
-            'Refresh'
+            t('origins_refresh')
           )
         )
       ),
@@ -241,18 +261,36 @@ var Origins = () => {
       m('.row',
         m('.col-sm-12',
           m('.overflow',
-            m('label.mdc-switch m-switch', {
+            m('span.m-switch', {
               onupdate: onupdate.header,
-              title: 'Toggle Header Detection'
+              title: t('origins_toggle_header')
               },
-              m('input.mdc-switch__native-control', {
-                type: 'checkbox',
-                checked: state.origins[origin].header,
-                onchange: events.header(origin)
-              }),
-              m('.mdc-switch__background', m('.mdc-switch__knob')),
+              m('button.mdc-switch', {
+                type: 'button',
+                role: 'switch',
+                'aria-checked': state.origins[origin].header ? 'true' : 'false',
+                class: state.origins[origin].header ? 'mdc-switch--selected' : 'mdc-switch--unselected',
+                onclick: events.header(origin)
+                },
+                m('.mdc-switch__track'),
+                m('.mdc-switch__handle-track',
+                  m('.mdc-switch__handle',
+                    m('.mdc-switch__shadow', m('.mdc-elevation-overlay')),
+                    m('.mdc-switch__ripple'),
+                    m('.mdc-switch__icons',
+                      m('svg.mdc-switch__icon.mdc-switch__icon--on', {viewBox: '0 0 24 24'},
+                        m('path', {d: 'M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z'})
+                      ),
+                      m('svg.mdc-switch__icon.mdc-switch__icon--off', {viewBox: '0 0 24 24'},
+                        m('path', {d: 'M20 13H4v-2h16v2z'})
+                      )
+                    )
+                  )
+                ),
+                m('.mdc-switch__focus-ring-wrapper', m('.mdc-switch__focus-ring'))
+              ),
               m('span.mdc-switch-label',
-                'Content Type Detection: ',
+                t('origins_content_type'),
                 m('span', 'text/markdown'),
                 ', ',
                 m('span', 'text/x-markdown'),
@@ -267,18 +305,36 @@ var Origins = () => {
       m('.row',
         m('.col-sm-12',
           m('.overflow',
-            m('label.mdc-switch m-switch', {
+            m('span.m-switch', {
               onupdate: onupdate.path,
-              title: 'Toggle Path Detection'
+              title: t('origins_toggle_path')
               },
-              m('input.mdc-switch__native-control', {
-                type: 'checkbox',
-                checked: state.origins[origin].path,
-                onchange: events.path(origin)
-              }),
-              m('.mdc-switch__background', m('.mdc-switch__knob')),
+              m('button.mdc-switch', {
+                type: 'button',
+                role: 'switch',
+                'aria-checked': state.origins[origin].path ? 'true' : 'false',
+                class: state.origins[origin].path ? 'mdc-switch--selected' : 'mdc-switch--unselected',
+                onclick: events.path(origin)
+                },
+                m('.mdc-switch__track'),
+                m('.mdc-switch__handle-track',
+                  m('.mdc-switch__handle',
+                    m('.mdc-switch__shadow', m('.mdc-elevation-overlay')),
+                    m('.mdc-switch__ripple'),
+                    m('.mdc-switch__icons',
+                      m('svg.mdc-switch__icon.mdc-switch__icon--on', {viewBox: '0 0 24 24'},
+                        m('path', {d: 'M19.69,5.23L8.96,15.96l-4.23-4.23L2.96,13.5l6,6L21.46,7L19.69,5.23z'})
+                      ),
+                      m('svg.mdc-switch__icon.mdc-switch__icon--off', {viewBox: '0 0 24 24'},
+                        m('path', {d: 'M20 13H4v-2h16v2z'})
+                      )
+                    )
+                  )
+                ),
+                m('.mdc-switch__focus-ring-wrapper', m('.mdc-switch__focus-ring'))
+              ),
               m('span.mdc-switch-label',
-                'Path Matching RegExp: '
+                t('origins_path_regexp')
               )
             ),
             m('.mdc-text-field m-textfield', {

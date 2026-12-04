@@ -1,8 +1,12 @@
 {
   "manifest_version": 3,
-  "name"            : "Markdown Viewer",
-  "version"         : "5.3",
-  "description"     : "Dark Mode • Themes • Autoreload • Mermaid Diagrams • MathJax • ToC • Syntax Highlighting",
+  "name"            : "__MSG_ext_name__",
+  "version"         : "6.0",
+  "description"     : "__MSG_ext_desc__",
+
+  "default_locale"  : "en",
+
+  "minimum_chrome_version": "120",
 
   "homepage_url": "https://chromewebstore.google.com/detail/markdown-viewer/ckkdlimhmcjmikdlpkmbgfkaikojcbjk",
 
@@ -22,12 +26,13 @@
       "48" : "/icons/default/48x48.png",
       "128" : "/icons/default/128x128.png"
     },
-    "default_title": "Markdown Viewer",
+    "default_title": "__MSG_ext_name__",
     "default_popup": "/popup/index.html"
   },
 
   "background" : {
-    "service_worker": "/background/index.js"
+    "service_worker": "/background/index.js",
+    "type": "module"
   },
 
   "options_page": "/options/index.html",
@@ -61,9 +66,5 @@
 
   "optional_host_permissions": [
     "*://*/"
-  ],
-
-  "optional_permissions": [
-    "webRequest"
   ]
 }
